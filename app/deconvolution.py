@@ -5,6 +5,7 @@ from dataclasses import dataclass, asdict
 from functools import lru_cache
 import io
 import json
+import math
 from pathlib import Path
 import re
 
@@ -170,9 +171,36 @@ def compress_profile(positions, intensity, budget=7000):
     return np.column_stack((positions[indices], intensity[indices])).round(6).tolist()
 
 
+def _number(name, value):
+    """只接受真正的数字；bool 是 int 的子类，必须单独排除，否则 True 会被当成 1。"""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise ValueError(f'{name} 必须是数字，当前收到 {type(value).__name__}。')
+    if not math.isfinite(float(value)):
+        raise ValueError(f'{name} 必须是有限数值。')
+    return float(value)
+
+
+def _integer(name, value):
+    number = _number(name, value)
+    if not number.is_integer():
+        raise ValueError(f'{name} 必须是整数，当前收到 {number}。')
+    return int(number)
+
+
 def analyze(text, metal='Na', minimum_percent=0.8, tolerance_ppm=100, maximum_charge=2, maximum_histidine=12, include_chloride=True, mass_offset_ppm=0.0, filename='spectrum.txt'):
     if metal not in ('Li', 'Na', 'K', 'Rb', 'Cs'):
         raise ValueError('请选择 Li、Na、K、Rb 或 Cs。')
+    minimum_percent = _number('minimum_percent（最小峰高 / %）', minimum_percent)
+    tolerance_ppm = _number('tolerance_ppm（搜索窗口 / ppm）', tolerance_ppm)
+    mass_offset_ppm = _number('mass_offset_ppm（已知质量偏移 / ppm）', mass_offset_ppm)
+    maximum_charge = _integer('maximum_charge（最大电荷）', maximum_charge)
+    maximum_histidine = _integer('maximum_histidine（最多 His 单元）', maximum_histidine)
+    if isinstance(include_chloride, bool):
+        pass
+    elif isinstance(include_chloride, int) and include_chloride in (0, 1):
+        include_chloride = bool(include_chloride)
+    else:
+        raise ValueError('include_chloride 必须是布尔值 true/false。')
     if not 0.05 <= minimum_percent <= 20 or not 5 <= tolerance_ppm <= 300:
         raise ValueError('峰高阈值须为 0.05–20%，质量窗口须为 5–300 ppm。')
     if maximum_charge not in (1, 2, 3) or not 1 <= maximum_histidine <= 16 or abs(mass_offset_ppm) > 500:

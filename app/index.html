@@ -51,8 +51,18 @@ element('run').addEventListener('click', async () => {
   const response = await fetch('/api/analyze', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)});
   const result = await response.json(); if(!response.ok) throw new Error(result.error || '分析未完成');
   currentResult = result; renderResult(); element('status').textContent = '分析完成。归属和拟合份额请结合残差审查。';
- }catch(error){element('status').className = 'error'; element('status').textContent = error.message;}finally{button.disabled = false;}
+ }catch(error){element('status').className = 'error'; element('status').textContent = error.message; emptyPanels();}finally{button.disabled = false;}
 });
+function emptyPanels(){
+ currentResult = null;
+ for(const identifier of ['csv','json','svg']) element(identifier).disabled = true;
+ for(const identifier of ['base','range','count','coverage']) element(identifier).textContent = '—';
+ element('warning').classList.add('hidden');
+ element('filename').textContent = '可重复分析 · 可导出全部结果';
+ element('components').innerHTML = '<tr><td colspan="7">尚未分析</td></tr>';
+ element('mass-area').innerHTML = '<div class="empty" style="height:130px">等待分析结果</div>';
+ element('plot-area').innerHTML = '<div class="empty"><strong>从一张谱图开始</strong><span>选择左侧示例，或导入自己的数据</span></div>';
+}
 function resetPanels(){
  currentResult = null;
  for(const identifier of ['csv','json','svg']) element(identifier).disabled = true;

@@ -66,6 +66,8 @@ python deconvolution.py samples/HisCs5mM-cluster-calibration-1.txt --metal Cs --
 
 其他参数：`--no-chloride`、`--max-charge 3`、`--min-percent 1`、`--tolerance-ppm 80`、`--mass-offset-ppm -60`。最后一个参数仅在有独立校准依据时使用，报告默认没有修改原始质量轴。
 
+参数类型也会校验：数字参数必须是数字（`null`、字符串会被拒绝），`include_chloride` 必须是 `true`/`false`。网页接口收到错误类型时返回 400 并给出原因，不会拿错误的参数继续算。例如 `"include_chloride": "false"` 这种字符串不会被当作 `false`。
+
 ## 验证情况
 
 人工合成的完全同质荷比单电荷 / 双电荷重叠样品，输入包络系数 1000 与 650，恢复约 999.70 与 648.65。另验证了 Cs/Cl 在 -60 ppm 偏移时的识别、Li 的负质量侧同位素、Rb 的重同位素主峰及无效输入拒绝。六份实际样品均已运行；这不等于所有自动归属都已得到实验确证。

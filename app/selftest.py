@@ -125,6 +125,26 @@ def test_input_validation() -> None:
         check('非法金属被拒绝', False, '没有抛出异常')
     except ValueError:
         check('非法金属被拒绝', True, '')
+    good = '\n'.join(f'{200 + index} {index + 1}' for index in range(12))
+    for label, kwargs in [
+        ('字符串 include_chloride="false" 被拒绝', dict(include_chloride='false')),
+        ('布尔 maximum_charge=True 被拒绝', dict(maximum_charge=True)),
+        ('字符串 minimum_percent 被拒绝', dict(minimum_percent='0.8')),
+        ('None 的 mass_offset_ppm 被拒绝', dict(mass_offset_ppm=None)),
+        ('非整数 maximum_charge 被拒绝', dict(maximum_charge=1.5)),
+    ]:
+        try:
+            analyze(good, metal='Na', **kwargs)
+            check(label, False, '没有抛出异常')
+        except ValueError:
+            check(label, True, '')
+        except TypeError as error:
+            check(label, False, f'抛出 TypeError: {error}')
+    try:
+        analyze(as_text(*gaussian_spectrum([(554.14, 1000.0)])), metal='Na', include_chloride=0)
+        check('include_chloride=0 等价于 False', True, '')
+    except ValueError as error:
+        check('include_chloride=0 等价于 False', False, str(error))
 
 
 def test_isobaric() -> None:
