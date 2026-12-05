@@ -1,11 +1,16 @@
 import json
 import socket
+import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import threading
 import webbrowser
 
-from deconvolution import analyze
+# 兼容"嵌入版 Python"：带 ._pth 的解释器不会把脚本目录放进 sys.path，
+# 显式加入本文件所在目录，保证 `python server.py` 在任何运行时下都能导入 deconvolution。
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from deconvolution import analyze  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent
 SAMPLES = {path.name: path for path in (ROOT / 'samples').glob('*.txt')}

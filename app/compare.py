@@ -27,11 +27,15 @@ import argparse
 import csv
 import io
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
 
-from deconvolution import percentile_filter, read_spectrum
+# 兼容"嵌入版 Python"：带 ._pth 的解释器不会把脚本目录放进 sys.path。
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from deconvolution import percentile_filter, read_spectrum  # noqa: E402
 
 VERSION = '1.0.0'
 
