@@ -22,6 +22,9 @@
 
 **Task 2：与浓度有关，但不能换算成浓度。** NaCl 由 1.5 → 5 mmol/L，基峰从 621.281 变为 554.136；
 I(554)/I(621) 由 0.357 升到 5.77（约 16.2 倍），I(554)/I(510) 由 0.676 升到 3.34（约 4.9 倍）。
+用两份钠的**完整 TXT 全谱**独立复算同一组谱内比值，得到 0.353 → 4.71（13.4 倍）与 0.660 → 2.78（4.2 倍）：
+方向与量级一致，具体倍数随读数来源变化（13.4 与 16.2），所以只作半定量描述
+（复现：`python app/compare.py`，结果见 `data/sodium_TXT_comparison.*`）。
 变化的是**相对分布**：高 [Na] 时富钠/含氯簇的相对贡献上升。由于 NaCl 同时改变 Na⁺、Cl⁻ 与离子强度，
 且无重复实验与内标，**不能说成"Na⁺ 的结合常数"**，也不能把谱峰高直接当浓度。
 
@@ -39,6 +42,8 @@ app/                        解卷积程序
   server.py                   本地网页服务（只监听 127.0.0.1）
   index.html                  网页界面
   verify.py                   一键复核（6 个样品与报告数字逐项比对）
+  selftest.py                 快速自检（33 项：组成质量、同位素位置、库边界、输入校验、同质量拆分、倍频提示）
+  compare.py                  两谱对比（同一组 m/z 定位点的相对峰高与谱内比值变化）
   start.bat                   启动脚本（Windows）
   requirements.txt            numpy>=2.0,<3 / scipy>=1.14,<2
   README_使用说明.md           参数、模型边界与验证情况
@@ -53,7 +58,9 @@ data/
   His*_result.json            完整结果（含曲线、基线、残差、候选峰）
   major_peak_annotations.csv  主要峰的候选归属
   sodium_PDF_peak_heights.csv 两份钠谱图 PDF 的读峰表（相对峰高）
-  algorithm_validation.json   合成重叠峰恢复测试
+  sodium_TXT_comparison.csv   两份钠 TXT 全谱的独立交叉核对（同一组定位点）
+  sodium_TXT_comparison.json  同上，含基峰、比值与说明
+  algorithm_validation.json   合成重叠峰恢复测试（可用 selftest.py 复现）
   interface_validation.json   界面/接口自检记录
   provenance.json             软件版本、参数、原始文件 SHA-256
   先读我.txt                   数据来源与实验条件的最终确认
@@ -73,7 +80,20 @@ python app/server.py          # 浏览器打开 http://127.0.0.1:8765/
 ```bash
 python app/deconvolution.py app/samples/HisNa5mM-cluster-calibration-1.txt --metal Na
 python app/verify.py --summary data/summary.json        # 复核六份样品
+python app/selftest.py                                  # 33 项快速自检（约 2 秒，无需大样品）
 ```
+
+两谱对比（Task 2 的谱内比值可复现）：
+
+```bash
+python app/compare.py app/samples/HisNa1.5mM-cluster-calibration-1.txt app/samples/HisNa5mM-cluster-calibration-1.txt \
+  --locators data/sodium_PDF_peak_heights.csv --output data --prefix sodium_TXT \
+  --labels "NaCl 1.5 mM TXT" "NaCl 5 mM TXT" \
+  --ratios "554.14348/621.28518,554.14348/510.17959"
+```
+
+输出 `data/sodium_TXT_comparison.csv` / `.json` / `.md`：每个定位点的实测 m/z、相对本谱基峰的峰高 %、
+两谱比值，以及指定的谱内比值及其变化倍数。两份谱各自归一化，不比较绝对强度。
 
 另外提供**免安装一键包**（内置 Python + numpy + scipy，解压双击即用，约 71 MB），
 因为超过仓库常规体积，单独放在 Release / 网盘中，未纳入本仓库。
@@ -83,7 +103,8 @@ python app/verify.py --summary data/summary.json        # 复核六份样品
 - 所有样品 His 均为 5 mmol/L；金属盐均为氯化物；采集参数一致。
 - 金属浓度：NaCl 两组 1.5 与 5 mmol/L，LiCl / KCl / RbCl / CsCl 各 5 mmol/L。
 - `HisNa1.5mM` 的 TXT 现为完整的 200–1000 轮廓谱（450,514 点，199.9999–1000.0071）；
-  两组钠来自不同采集日期，浓度比较仍采用两份钠谱图 PDF 的矢量谱线读数，已在正文注明。
+  两组钠来自不同采集日期。浓度比较以两份钠谱图 PDF 的矢量谱线读数为主，并用两份 TXT 全谱做独立交叉核对
+  （`data/sodium_TXT_comparison.csv`），两条证据链方向一致、倍数略有差别，正文按半定量处理。
 - 采集日期 2022-01-30 与 2022-02-07，正离子模式，Scans 1。
 
 ## 方法边界

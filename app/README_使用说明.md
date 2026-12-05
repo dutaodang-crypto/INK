@@ -70,6 +70,23 @@ python deconvolution.py samples/HisCs5mM-cluster-calibration-1.txt --metal Cs --
 
 人工合成的完全同质荷比单电荷 / 双电荷重叠样品，输入包络系数 1000 与 650，恢复约 999.70 与 648.65。另验证了 Cs/Cl 在 -60 ppm 偏移时的识别、Li 的负质量侧同位素、Rb 的重同位素主峰及无效输入拒绝。六份实际样品均已运行；这不等于所有自动归属都已得到实验确证。
 
+## 快速自检
+
+```powershell
+python selftest.py
+python selftest.py --verbose
+```
+
+33 项检查，约 2 秒，不需要大样品：组成质量与系列步长、天然同位素位置（⁶Li 负侧、⁸⁷Rb / ⁴¹K / ³⁷Cl 的 ±2 Th 卫星、C-13）、候选库的化学边界、输入校验（重复坐标 / 非有限值 / 点太少 / 非正 m/z / 非法金属）、完全同质量 1+ 与 2+ 的拆分（对应 `../data/algorithm_validation.json` 的 999.70 / 648.65 记录），以及倍频伪峰"只提示不删除"。退出码 0/1。
+
+## 两谱对比
+
+```powershell
+python compare.py A.txt B.txt --locators ../data/sodium_PDF_peak_heights.csv --output ../data --prefix sodium_TXT --labels "1.5 mM" "5 mM" --ratios "554.14348/621.28518"
+```
+
+对同一组 m/z 定位点分别在两份轮廓谱里取"基线校正后 ±0.35 Da 内的最高点"，各自以本谱基峰归一化，输出实测 m/z、相对峰高 %、两谱比值，以及指定谱内比值的变化倍数（CSV / JSON / Markdown）。用于 Task 2 那种"同一 m/z 峰族在不同浓度下的相对变化"，避免手工读图。两份谱各自归一化，**不能比较绝对强度**。
+
 ## 一键复核
 
 ```powershell

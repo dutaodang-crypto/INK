@@ -1,4 +1,5 @@
 {
+  "reproduce_with": "python app/selftest.py",
   "passed": [
     "Histidine exact mass",
     "Duplicate coordinates and non-finite data rejected",

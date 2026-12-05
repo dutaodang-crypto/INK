@@ -1,0 +1,159 @@
+{
+  "version": "1.0.0",
+  "labels": {
+    "a": "NaCl 1.5 mM TXT",
+    "b": "NaCl 5 mM TXT"
+  },
+  "settings": {
+    "window_da": 0.35,
+    "normalisation": "本谱基线校正后的最大峰 = 100%"
+  },
+  "base_peak": {
+    "a": {
+      "mz": 621.282,
+      "height": 8896.166299999999
+    },
+    "b": {
+      "mz": 554.1229,
+      "height": 13723.667300000001
+    }
+  },
+  "rows": [
+    {
+      "locator_mz": 488.19765,
+      "observed_mz_a": 488.1943,
+      "height_a": 2878.0357,
+      "relative_percent_a": 32.351415238269546,
+      "observed_mz_b": 488.1792,
+      "height_b": 2775.8937,
+      "relative_percent_b": 20.22705476108416,
+      "ratio_b_over_a": 0.6252293636031389
+    },
+    {
+      "locator_mz": 510.17959,
+      "observed_mz_a": 510.1756,
+      "height_a": 4752.9547,
+      "relative_percent_a": 53.426999223249695,
+      "observed_mz_b": 510.1681,
+      "height_b": 4942.7229,
+      "relative_percent_b": 36.016050170496335,
+      "ratio_b_over_a": 0.6741170324764061
+    },
+    {
+      "locator_mz": 532.16154,
+      "observed_mz_a": 532.1597,
+      "height_a": 2938.6398,
+      "relative_percent_a": 33.0326536274395,
+      "observed_mz_b": 532.1515,
+      "height_b": 6261.1708,
+      "relative_percent_b": 45.62316080046621,
+      "ratio_b_over_a": 1.3811533676655046
+    },
+    {
+      "locator_mz": 554.14348,
+      "observed_mz_a": 554.1402,
+      "height_a": 3137.9031,
+      "relative_percent_a": 35.27253194446242,
+      "observed_mz_b": 554.1229,
+      "height_b": 13723.667300000001,
+      "relative_percent_b": 100.0,
+      "ratio_b_over_a": 2.8350672460217137
+    },
+    {
+      "locator_mz": 565.73239,
+      "observed_mz_a": 565.7276,
+      "height_a": 5256.7582999999995,
+      "relative_percent_a": 59.0901532494958,
+      "observed_mz_b": 565.7237,
+      "height_b": 2355.1804,
+      "relative_percent_b": 17.161450715145214,
+      "ratio_b_over_a": 0.29042826547909906
+    },
+    {
+      "locator_mz": 576.72336,
+      "observed_mz_a": 576.7212,
+      "height_a": 3783.4691,
+      "relative_percent_a": 42.529208340001475,
+      "observed_mz_b": 576.7082,
+      "height_b": 2443.9136,
+      "relative_percent_b": 17.808021329692245,
+      "ratio_b_over_a": 0.41872449605281387
+    },
+    {
+      "locator_mz": 587.71433,
+      "observed_mz_a": 587.7116,
+      "height_a": 2097.3864,
+      "relative_percent_a": 23.576294881088273,
+      "observed_mz_b": 587.7103,
+      "height_b": 2190.4716999999996,
+      "relative_percent_b": 15.961270789477675,
+      "ratio_b_over_a": 0.6770050540163972
+    },
+    {
+      "locator_mz": 612.10211,
+      "observed_mz_a": 612.108,
+      "height_a": 177.8626,
+      "relative_percent_a": 1.9993173913576683,
+      "observed_mz_b": 612.0865,
+      "height_b": 3503.9814,
+      "relative_percent_b": 25.532398326211243,
+      "ratio_b_over_a": 12.77055780966976
+    },
+    {
+      "locator_mz": 621.28518,
+      "observed_mz_a": 621.282,
+      "height_a": 8896.166299999999,
+      "relative_percent_a": 100.0,
+      "observed_mz_b": 621.2701,
+      "height_b": 2912.0919,
+      "relative_percent_b": 21.219487738528898,
+      "ratio_b_over_a": 0.21219487738528897
+    },
+    {
+      "locator_mz": 665.24907,
+      "observed_mz_a": 665.2483,
+      "height_a": 2876.9645,
+      "relative_percent_a": 32.33937409645771,
+      "observed_mz_b": 665.246,
+      "height_b": 1997.9658,
+      "relative_percent_b": 14.55854150588451,
+      "ratio_b_over_a": 0.45018006416763573
+    },
+    {
+      "locator_mz": 731.1949,
+      "observed_mz_a": 731.1977,
+      "height_a": 535.1031,
+      "relative_percent_a": 6.014985353859674,
+      "observed_mz_b": 731.1661,
+      "height_b": 2678.822,
+      "relative_percent_b": 19.519724148369583,
+      "ratio_b_over_a": 3.245182323818002
+    },
+    {
+      "locator_mz": 776.35466,
+      "observed_mz_a": 776.3582,
+      "height_a": 2017.9288000000001,
+      "relative_percent_a": 22.683128124527084,
+      "observed_mz_b": 776.3223,
+      "height_b": 598.9669,
+      "relative_percent_b": 4.364481351132725,
+      "ratio_b_over_a": 0.19241091119233447
+    }
+  ],
+  "ratios": [
+    {
+      "ratio": "I(554.143)/I(621.285)",
+      "value_a": 0.3527253194446242,
+      "value_b": 4.712649109734484,
+      "fold_change": 13.360677133001623
+    },
+    {
+      "ratio": "I(554.143)/I(510.18)",
+      "value_a": 0.6602005064344502,
+      "value_b": 2.7765398905935026,
+      "fold_change": 4.205600970512402
+    }
+  ],
+  "warnings": [],
+  "note": "比值只在同一份谱内部计算，用于抵消\"各谱单独归一化\"的影响；不代表浓度、摩尔分数或结合常数。"
+}

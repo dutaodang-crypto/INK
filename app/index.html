@@ -43,6 +43,7 @@ element('sample').addEventListener('change', () => {uploadedText = null; uploade
 element('upload').addEventListener('change', async event => {const file = event.target.files[0]; if(!file) return; if(file.size > 25000000){element('status').textContent = '请选择 25 MB 以内的文件。'; event.target.value = ''; return;} uploadedText = await file.text(); uploadedName = file.name; element('sample').value = ''; const match = file.name.match(/His(Li|Na|K|Rb|Cs)/); if(match) element('metal').value = match[1]; element('status').textContent = '已读取 ' + file.name;});
 element('run').addEventListener('click', async () => {
  const button = element('run'); button.disabled = true; element('status').className = ''; element('status').textContent = '正在识别同位素包络并分离重叠组分…';
+ resetPanels();
  try{
   if(!uploadedText && !element('sample').value) throw new Error('请先选择示例或导入数据。');
   const settings = {metal:element('metal').value, minimum_percent:Number(element('threshold').value), tolerance_ppm:Number(element('tolerance').value), maximum_charge:Number(element('charge').value), maximum_histidine:Number(element('maxhis').value), mass_offset_ppm:Number(element('offset').value), include_chloride:element('chloride').checked};
@@ -52,6 +53,16 @@ element('run').addEventListener('click', async () => {
   currentResult = result; renderResult(); element('status').textContent = '分析完成。归属和拟合份额请结合残差审查。';
  }catch(error){element('status').className = 'error'; element('status').textContent = error.message;}finally{button.disabled = false;}
 });
+function resetPanels(){
+ currentResult = null;
+ for(const identifier of ['csv','json','svg']) element(identifier).disabled = true;
+ for(const identifier of ['base','range','count','coverage']) element(identifier).textContent = '—';
+ element('warning').classList.add('hidden');
+ element('filename').textContent = '正在计算…';
+ element('components').innerHTML = '<tr><td colspan="7">正在计算…</td></tr>';
+ element('mass-area').innerHTML = '<div class="empty" style="height:130px">等待分析结果</div>';
+ element('plot-area').innerHTML = '<div class="empty"><strong>正在计算…</strong><span>完成后自动更新</span></div>';
+}
 function renderResult(){
  const summary = currentResult.summary;
  element('filename').textContent = currentResult.filename;
